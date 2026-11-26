@@ -1,0 +1,109 @@
+/* DompetKeluarga — desain asli: hijau daun, krem hangat, aksen bata. Responsif. */
+:root {
+  --green: #2e7d5b;
+  --green-dark: #1f5c42;
+  --brick: #b34a6b;
+  --gold: #c98a2b;
+  --ink: #1f2937;
+  --muted: #6b7280;
+  --line: #e5e7eb;
+  --bg: #f7f5ef;
+  --panel: #ffffff;
+  --radius: 12px;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.55;
+}
+.wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+a { color: var(--green-dark); }
+h1 { font-size: 1.9rem; margin: 0.4rem 0 0.5rem; line-height: 1.2; }
+h2 { font-size: 1.2rem; margin: 0 0 0.75rem; }
+h3 { font-size: 1.05rem; margin: 0 0 0.5rem; }
+.eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; margin: 1.4rem 0 0; }
+.intro { color: #374151; max-width: 70ch; }
+
+.site-header { background: var(--green-dark); color: #fff; }
+.header-inner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; padding-top: 12px; padding-bottom: 12px; }
+.brand { color: #fff; font-weight: 800; font-size: 1.35rem; text-decoration: none; }
+.site-header nav { display: flex; gap: 4px; flex-wrap: wrap; }
+.site-header nav a { color: #d7e8dd; text-decoration: none; padding: 8px 12px; border-radius: 8px; }
+.site-header nav a:hover, .site-header nav a:focus-visible { background: rgba(255,255,255,0.16); color: #fff; }
+
+main.wrap { padding-top: 8px; padding-bottom: 32px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 18px 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; border-top: 5px solid var(--green); }
+.card.expense { border-top-color: var(--brick); }
+.card.balance { border-top-color: var(--gold); }
+.card.saving { border-top-color: #3b6ea5; }
+.card h2 { font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 6px; }
+.card .big { font-size: 1.45rem; font-weight: 800; margin: 0; }
+.card .sub { font-size: 0.85rem; color: var(--muted); margin: 6px 0 0; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 16px 0; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid-2 .panel { margin: 0; }
+canvas { width: 100%; display: block; }
+
+.table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.table th, .table td { text-align: left; padding: 9px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.table th { color: var(--muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.04em; }
+.income { color: var(--green-dark); font-weight: 600; }
+.expense { color: var(--brick); font-weight: 600; }
+td.actions { white-space: nowrap; }
+
+.btn { display: inline-block; background: var(--panel); border: 1px solid var(--green); color: var(--green-dark); border-radius: 8px; padding: 8px 14px; font: inherit; font-size: 0.95rem; text-decoration: none; cursor: pointer; }
+.btn:hover { background: #eef6f1; }
+.btn.primary { background: var(--green); color: #fff; }
+.btn.primary:hover { background: var(--green-dark); }
+.btn.danger { border-color: var(--brick); color: var(--brick); }
+.btn.small { padding: 5px 10px; font-size: 0.85rem; }
+
+.bar { height: 10px; background: #eef0ea; border-radius: 6px; overflow: hidden; margin: 8px 0 4px; }
+.bar.big { height: 14px; }
+.bar span { display: block; height: 100%; border-radius: 6px; }
+.budget-list, .goal-list { list-style: none; margin: 0; padding: 0; }
+.budget-list li { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.budget-list li:last-child { border-bottom: 0; }
+.budget-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.budget-head span:last-child { margin-left: auto; font-size: 0.9rem; color: #374151; }
+.dot { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex: none; }
+.budget-note { font-size: 0.88rem; color: var(--muted); margin: 2px 0 0; }
+.budget-note.over { color: var(--brick); font-weight: 600; }
+.budget-grid, .goal-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.budget-card, .goal-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; }
+.budget-numbers, .goal-numbers { margin: 8px 0 0; font-weight: 700; }
+.sub { color: var(--muted); font-size: 0.9rem; }
+
+.form { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; margin: 16px 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.form h2 { grid-column: 1 / -1; margin: 0; }
+.form label { display: grid; gap: 4px; font-size: 0.9rem; font-weight: 600; color: #374151; }
+.form input, .form select { font: inherit; padding: 9px 10px; border: 1px solid #cbd5d1; border-radius: 8px; background: #fff; color: var(--ink); width: 100%; }
+.form-actions { grid-column: 1 / -1; display: flex; gap: 10px; }
+.filters { display: flex; gap: 14px; flex-wrap: wrap; align-items: end; margin: 14px 0; }
+.filters label { display: grid; gap: 4px; font-size: 0.9rem; font-weight: 600; color: #374151; }
+.filters select { font: inherit; padding: 8px 10px; border: 1px solid #cbd5d1; border-radius: 8px; background: #fff; }
+.totals-line { background: #eef6f1; border: 1px solid #cfe4d6; border-radius: 8px; padding: 10px 14px; }
+.budget-form, .goal-form { display: flex; gap: 8px; align-items: end; margin-top: 12px; flex-wrap: wrap; }
+.budget-form label, .goal-form label { display: grid; gap: 4px; font-size: 0.85rem; font-weight: 600; color: #374151; flex: 1; min-width: 160px; }
+.budget-form input, .goal-form input { font: inherit; padding: 8px 10px; border: 1px solid #cbd5d1; border-radius: 8px; width: 100%; }
+
+.site-footer { border-top: 1px solid var(--line); background: #efece3; padding: 20px 0 28px; color: #374151; font-size: 0.92rem; }
+
+@media (max-width: 860px) {
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .grid-2, .budget-grid, .goal-grid { grid-template-columns: 1fr; }
+  .form { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 560px) {
+  h1 { font-size: 1.5rem; }
+  .cards { grid-template-columns: 1fr; }
+  .form { grid-template-columns: 1fr; }
+  .header-inner { gap: 8px; }
+  .site-header nav a { padding: 6px 8px; }
+  .table { font-size: 0.85rem; }
+}
